@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Order {
-    private String orderTime;
+    private LocalDateTime orderTime;
     private List<OrderItem> items;
 
     public Order() {
@@ -14,10 +14,10 @@ public class Order {
 
         LocalDateTime now = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-        orderTime = now.format(formatter);
+        orderTime = LocalDateTime.now();
     }
 
-    public String getOrderTime() {
+    public LocalDateTime getOrderTime() {
         return orderTime;
     }
 

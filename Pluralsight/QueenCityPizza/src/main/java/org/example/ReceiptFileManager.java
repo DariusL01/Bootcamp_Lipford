@@ -1,64 +1,51 @@
 package org.example;
 
 import java.io.*;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 public class ReceiptFileManager {
 
-    private static final String receiptFile = "src/main/resources/receipts.csv";
-
-    public static int getNextOrderNumber() {
-        int count = 0;
-
-        try {
-            FileReader fileReader = new FileReader(receiptFile);
-            BufferedReader bufferedReader = new BufferedReader(fileReader);
-
-            bufferedReader.readLine();
-            while (bufferedReader.readLine() !=null) {
-                count++;
-            }
-
-            bufferedReader.close();
-        } catch (IOException ex) {
-            System.out.println("Could not read file. Check the file and try again.");
-        }
-        return count + 1;
-    }
+    private static final String receiptFolder = "receipts";
 
     public static boolean writeOrder(Order order) {
-        int orderNumber = getNextOrderNumber();
+        DateTimeFormatter fileFormat = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
+        DateTimeFormatter displayFormat = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
-        String details = "";
-        List<OrderItem> items = order.getItems();
+        File folder = new File(receiptFolder);
+        folder.mkdirs();
 
-        for (int i = 0; i < items.size(); i++) {
-            OrderItem item = items.get(i);
+        File file = new File(folder, order.getOrderTime().format(fileFormat) + ".txt");
 
-            if (i > 0) {
-                details = details + " ; ";
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(file))) {
+            writer.write("Queen City Pizza Receipt");
+            writer.newLine();
+            writer.write("Order time: " + order.getOrderTime().format(displayFormat));
+            writer.newLine();
+            writer.write("-----------------------------------------");
+            writer.newLine();
+
+            List<OrderItem> items = order.getItems();
+            for (int i = 0; i < items.size(); i++) {
+                OrderItem item = items.get(i);
+                writer.write(String.format("%d. %-30s $%.2f", i + 1, item.getName(), item.getPrice()));
+                writer.newLine();
+
+                for (String detail : item.getDetails()) {
+                    writer.write("     " + detail);
+                    writer.newLine();
+                }
             }
-            details = details + item.getName();
 
-            for (String detail : item.getDetails()) {
-                details = details + " [" + detail + "]";
-            }
-        }
+            writer.write("-----------------------------------------");
+            writer.newLine();
+            writer.write(String.format("TOTAL: $%.2f", order.getTotal()));
+            writer.newLine();
 
-        String line = String.format("%d|%.2f|%s", orderNumber, order.getTotal(), details);
-
-        try {
-            FileWriter fileWriter = new FileWriter(receiptFile, true);
-            BufferedWriter bufferedWriter = new BufferedWriter(fileWriter);
-
-            bufferedWriter.write(line);
-            bufferedWriter.newLine();
-            bufferedWriter.close();
-
-            System.out.println("\nThank you! Your receipt was saved to " + receiptFile);
+            System.out.println("\nThank you! Your receipt was saved to " + file.getPath());
             return true;
         } catch (IOException ex) {
-            System.out.println("Could not write to the file.");
+            System.out.println("Could not write the receipt file.");
             return false;
         }
     }

@@ -59,11 +59,12 @@ public class UserInterface {
             switch (choice) {
 
                 case 1:
-                    order.addItem((OrderItem) processAddPizzaRequest());
+                    order.addItem(processAddPizzaRequest());
                     break;
 
                 case 2:
                     order.addItem(processAddDrinkRequest());
+                    break;
 
                 case 3:
                     order.addItem(processAddSideRequest());
@@ -84,6 +85,89 @@ public class UserInterface {
     }
 
     public Pizza processAddPizzaRequest() {
+        System.out.println("\nPizza Type");
+        System.out.println("1) Build your own");
+        System.out.println("2) Signature pizza");
+
+        int type = readNumber("Select Option: ", 1, 2);
+
+        if (type == 2) {
+            return processSignaturePizzaRequest();
+        }
+        return processCustomPizzaRequest();
+    }
+
+    private Pizza processSignaturePizzaRequest() {
+        System.out.println("\nSelect a signature pizza:");
+        System.out.println("1) Margherita");
+        System.out.println("2) Veggie");
+
+        int choice = readNumber("Signature: ", 1, 2);
+
+        Pizza pizza;
+        if (choice == 1) {
+            pizza = new MargheritaPizza();
+        } else {
+            pizza = new VeggiePizza();
+        }
+
+        customizePizza(pizza);
+        return pizza;
+    }
+
+    private void customizePizza(Pizza pizza) {
+        boolean customizing = true;
+
+        while (customizing) {
+            System.out.println("\n--- " + pizza.getName() + " ---");
+            for (String detail : pizza.getDetails()) {
+                System.out.println("  " + detail);
+            }
+            System.out.printf("  Price: $%.2f%n", pizza.getPrice());
+
+            System.out.println("\nCustomize your pizza:");
+            System.out.println("1) Add a topping");
+            System.out.println("2) Remove a topping");
+            System.out.println("0) Done");
+
+            int choice = readNumber("Select Option: ", 0, 2);
+
+            switch (choice) {
+                case 1:
+                    System.out.println("\nWhich category?");
+                    for (int i = 0; i < PizzaMenu.category.length; i++) {
+                        System.out.println((i + 1) + ") " + PizzaMenu.category[i]);
+                    }
+                    int category = readNumber("Category: ", 1, PizzaMenu.category.length) - 1;
+                    processToppingCategory(category, pizza.getSize(), pizza.getToppings());
+                    break;
+
+                case 2:
+                    List<ToppingSelection> toppings = pizza.getToppings();
+                    if (toppings.isEmpty()) {
+                        System.out.println("There are no toppings to remove.");
+                        break;
+                    }
+                    System.out.println("\nWhich topping do you want to remove?");
+                    for (int i = 0; i < toppings.size(); i++) {
+                        System.out.println((i + 1) + ") " + toppings.get(i).getDescription());
+                    }
+                    System.out.println("0) Cancel");
+                    int removeChoice = readNumber("Remove: ", 0, toppings.size());
+                    if (removeChoice > 0) {
+                        toppings.remove(removeChoice - 1);
+                    }
+                    break;
+
+                case 0:
+                    customizing = false;
+                    break;
+            }
+        }
+    }
+
+    public Pizza processCustomPizzaRequest() {
+
         System.out.println("\nSelect your type of crust:");
         for (int i = 0; i < PizzaMenu.crusts.length; i++) {
             System.out.println((i + 1) + ") " + PizzaMenu.crusts[i]);
@@ -93,9 +177,9 @@ public class UserInterface {
 
         System.out.println("\nSelect your pizza size:");
         for (int i = 0; i < PizzaMenu.sizeNames.length; i++) {
-            System.out.printf("%d) %s - $%.2fn", i + 1, PizzaMenu.sizeNames[i], PizzaMenu.pizzaPrices[i]);
+            System.out.printf("%d) %s - $%.2f%n", i + 1, PizzaMenu.sizeNames[i], PizzaMenu.pizzaPrices[i]);
         }
-        int size = readNumber("Size: ", 1, PizzaMenu.sizeNames.length) - 1;
+        int size = readNumber("\nSize: ", 1, PizzaMenu.sizeNames.length) - 1;
 
         List<ToppingSelection> toppings = new ArrayList<>();
 
@@ -104,10 +188,10 @@ public class UserInterface {
         }
 
         System.out.println("\nWould you like your pizza specialized?");
-        for (int i = 0; i < PizzaMenu.specials.length; i++) {
-            System.out.printf("%d) %s (+$%.2f)%n", i + 1, PizzaMenu.specials[i], PizzaMenu.specialPrices[i][size]);
+        for (int i = 0; i < PizzaMenu.special.length; i++) {
+            System.out.printf("%d) %s (+$%.2f)%n", i + 1, PizzaMenu.special [i], PizzaMenu.specialPrices[i][size]);
         }
-        int special = readNumber("Special: ", 1, PizzaMenu.specials.length) - 1;
+        int special = readNumber("Special: ", 1, PizzaMenu.special.length) - 1;
 
         return new Pizza(size, crust, toppings, special);
     }
@@ -148,9 +232,13 @@ public class UserInterface {
                 if (alreadyAdded) {
                     System.out.println(name + " is already on your pizza.");
                 } else {
-                    System.out.printf("Each extra portion of %s costs $%.2f.%n",
-                            name, PizzaMenu.extraPrices[category][size]);
-                    int extras = readNumber("Extra portions (0-2): ", 0, 2);
+                    double extraPrice = PizzaMenu.extraPrices[category][size];
+
+                    System.out.println("\nExtra " + name + "?");
+                    System.out.println("0) No Extra");
+                    System.out.printf("1) 1 extra portion (+$%.2f)%n", extraPrice);
+                    System.out.printf("2) 2 extra portions (+$%.2f)%n", extraPrice * 2);
+                    int extras = readNumber("Extras: ", 0, 2);
 
                     Topping topping = new Topping(name, category);
                     toppings.add(new ToppingSelection(topping, extras));
@@ -216,7 +304,7 @@ public class UserInterface {
         List<OrderItem> items = order.getItems();
 
         if (items.size() == 0) {
-            System.out.println(" (No items yet)");
+            System.out.println("(No items yet)");
         }
 
         for (int i = 0; i < items.size(); i++) {
@@ -236,7 +324,7 @@ public class UserInterface {
     private int readNumber(String message, int min, int max) {
 
         while (true) {
-            System.out.println(message);
+            System.out.print(message);
             String input = scanner.nextLine();
 
             try {

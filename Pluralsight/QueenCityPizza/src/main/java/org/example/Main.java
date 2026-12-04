@@ -1,11 +1,17 @@
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import GUI.MainFrame;
+
+import javax.swing.*;
+
 public class Main {
     public static void main(String[] args) {
-
-        UserInterface ui = new UserInterface();
-        ui.display();
+        SwingUtilities.invokeLater(() -> {
+            try {
+                UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
+            } catch (Exception ignored) {
+            }
+            new MainFrame().setVisible(true);
+        });
     }
 }

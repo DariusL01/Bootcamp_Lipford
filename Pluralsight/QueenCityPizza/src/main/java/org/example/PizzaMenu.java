@@ -2,8 +2,8 @@ package org.example;
 
 public class PizzaMenu {
 
-    public static String[] sizeNames = {"Small (8 inch)", "Medium (12 inch)", "Large (16 inch)"};
-    public static double[] pizzaPrices = {8.50, 12.00, 16.00};
+    public static String[] sizeNames = {"Personal (8\")", "Medium (12\")", "Large (16\")"};
+    public static double[] pizzaPrices = {8.50, 12.00, 16.50};
 
     public static String[] drinkSizeNames = {"Small", "Medium", "Large"};
     public static double[] drinkPrices = {2.00, 2.50, 3.00};
@@ -14,7 +14,7 @@ public class PizzaMenu {
 
     public static String[] crusts = {"Original Hand-Tossed", "Thin & Crispy", "Deep Dish", "Gluten-Free"};
 
-    public static String[] specials = {"No Special", "Stuffed Crust", "Garlic Butter Crust"};
+    public static String[] special = {"No Special", "Stuffed Crust", "Garlic Butter Crust"};
     public static double[][] specialPrices = {
             {0.00, 0.00, 0.00},
             {1.00, 1.50, 2.00},
