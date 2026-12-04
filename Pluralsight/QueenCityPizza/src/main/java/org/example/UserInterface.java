@@ -99,18 +99,18 @@ public class UserInterface {
 
     private Pizza processSignaturePizzaRequest() {
         System.out.println("\nSelect a signature pizza:");
-        System.out.println("1) Margherita");
-        System.out.println("2) Veggie");
-
-        int choice = readNumber("Signature: ", 1, 2);
-
-        Pizza pizza;
-        if (choice == 1) {
-            pizza = new MargheritaPizza();
-        } else {
-            pizza = new VeggiePizza();
+        for (int i = 0; i < SignaturePizzaFactory.NAMES.length; i++) {
+            System.out.println((i + 1) + ") " + SignaturePizzaFactory.NAMES[i]);
         }
+        int choice = readNumber("Signature: ", 1, SignaturePizzaFactory.NAMES.length) - 1;
 
+        System.out.println("\nSelect your pizza size:");
+        for (int i = 0; i < PizzaMenu.sizeNames.length; i++) {
+            System.out.printf("%d) %s - $%.2f%n", i + 1, PizzaMenu.sizeNames[i], PizzaMenu.pizzaPrices[i]);
+        }
+        int size = readNumber("Size: ", 1, PizzaMenu.sizeNames.length) - 1;
+
+        SignaturePizza pizza = SignaturePizzaFactory.create(choice, size);
         customizePizza(pizza);
         return pizza;
     }

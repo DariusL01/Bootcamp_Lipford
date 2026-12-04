@@ -32,6 +32,10 @@ public class Pizza implements OrderItem {
         return special;
     }
 
+    public void setSize(int size) {
+        this.size = size;
+    }
+
     @Override
     public String getName() {
         return PizzaMenu.sizeNames[size] + " Pizza";

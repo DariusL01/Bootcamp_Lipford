@@ -6,7 +6,7 @@ import java.awt.*;
 public class HornetsTheme {
     public static final Color PURPLE = new Color(29, 17, 96);
     public static final Color TEAL = new Color(0, 120, 140);
-    public static final Color ORANGE = new Color(229, 96, 32);
+    public static final Color SILVER = new Color(161, 161, 164);
     public static final Color LIGHT = new Color(238, 247, 249);
 
     public static final Font TITLE_FONT = new Font("SansSerif", Font.BOLD, 34);
@@ -18,7 +18,13 @@ public class HornetsTheme {
         JButton button = new JButton(text);
         button.setFont(BUTTON_FONT);
         button.setBackground(background);
-        button.setForeground(Color.WHITE);
+
+        // Light backgrounds (like silver) get purple text, dark ones get white
+        double brightness = 0.299 * background.getRed()
+                + 0.587 * background.getGreen()
+                + 0.114 * background.getBlue();
+        button.setForeground(brightness > 150 ? PURPLE : Color.WHITE);
+
         button.setOpaque(true);
         button.setBorderPainted(false);
         button.setFocusPainted(false);

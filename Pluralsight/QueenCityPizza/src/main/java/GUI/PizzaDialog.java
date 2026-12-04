@@ -73,7 +73,7 @@ public class PizzaDialog extends JDialog {
 
         // Bottom: buttons
         JButton ok = HornetsTheme.createButton("Add Pizza", HornetsTheme.TEAL);
-        JButton cancel = HornetsTheme.createButton("Cancel", HornetsTheme.ORANGE);
+        JButton cancel = HornetsTheme.createButton("Cancel", HornetsTheme.SILVER);
         ok.addActionListener(e -> buildPizza());
         cancel.addActionListener(e -> dispose());
 

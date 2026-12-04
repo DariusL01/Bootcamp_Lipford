@@ -6,13 +6,13 @@ import java.util.List;
 
 public class ReceiptFileManager {
 
-    private static final String receiptFolder = "receipts";
+    private static final String RECEIPT_FOLDER = "receipts";
 
     public static boolean writeOrder(Order order) {
         DateTimeFormatter fileFormat = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
         DateTimeFormatter displayFormat = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
-        File folder = new File(receiptFolder);
+        File folder = new File(RECEIPT_FOLDER);
         folder.mkdirs();
 
         File file = new File(folder, order.getOrderTime().format(fileFormat) + ".txt");
@@ -42,10 +42,10 @@ public class ReceiptFileManager {
             writer.write(String.format("TOTAL: $%.2f", order.getTotal()));
             writer.newLine();
 
-            System.out.println("\nThank you! Your receipt was saved to " + file.getPath());
+            System.out.println("\nReceipt saved to: " + file.getAbsolutePath());
             return true;
         } catch (IOException ex) {
-            System.out.println("Could not write the receipt file.");
+            System.out.println("Could not write the receipt: " + ex.getMessage());
             return false;
         }
     }
