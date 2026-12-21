@@ -1,0 +1,16 @@
+Queen City Pizza Receipt
+Order time: 2026-12-04 03:09:06
+-----------------------------------------
+1. Medium (12") Pizza             $19.60
+     Crust: Deep Dish
+     Special: Stuffed Crust
+     Pepperoni
+     Grilled Chicken
+     Fresh Mozzarella (+1 extra)
+     Jalapenos
+     Garlic Parmesan Sauce
+     Parmesan Packets
+2. Large Sprite                   $3.00
+3. Cheesy Bread                   $1.50
+-----------------------------------------
+TOTAL: $24.10

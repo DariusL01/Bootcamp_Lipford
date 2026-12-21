@@ -31,7 +31,7 @@ public class PizzaMenu {
 
     public static String[][] toppingNames = {
             {"Pepperoni", "Italian Sausage", "Bacon", "Ham", "Grilled Chicken", "Beef"},
-            {"Fresh Mozzarella", "Provolone", "Shaved Parmesan", "Ricotta", "Goat Cheese", "Feta"},
+            {"Mozzarella", "Provolone", "Shaved Parmesan", "Ricotta", "Goat Cheese", "Feta"},
             {"Onions", "Bell Peppers", "Olives", "Jalapenos", "Pineapple", "Spinach", "Basil", "Diced Tomatoes", "Banana Peppers", "Anchovies", "Mushrooms"},
             {"Marinara", "Garlic Sauce", "BBQ", "Pesto", "Buffalo", "Alfredo Sauce", "Olive Oil"},
             {"Parmesan Packets", "Red Pepper Flakes"}

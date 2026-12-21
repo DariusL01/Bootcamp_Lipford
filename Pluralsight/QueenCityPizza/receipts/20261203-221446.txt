@@ -1,0 +1,17 @@
+Queen City Pizza Receipt
+Order time: 2026-12-03 22:14:46
+-----------------------------------------
+1. Large (16") Pizza              $31.15
+     Crust: Original Hand-Tossed
+     Special: Garlic Butter Crust
+     Pepperoni (+1 extra)
+     Italian Sausage (+2 extra)
+     Cheddar Blend (+1 extra)
+     Green Peppers
+     Banana Peppers (+2 extra)
+     Garlic Parmesan Sauce (+2 extra)
+     Red Pepper Flakes (+1 extra)
+2. Medium Sprite                  $2.50
+3. Side Salad                     $1.50
+-----------------------------------------
+TOTAL: $35.15

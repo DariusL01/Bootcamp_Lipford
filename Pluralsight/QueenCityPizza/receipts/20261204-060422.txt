@@ -1,0 +1,13 @@
+Queen City Pizza Receipt
+Order time: 2026-12-04 06:04:22
+-----------------------------------------
+1. Margherita - Medium (12")      $12.00
+     Crust: Regular
+     Diced Tomatoes
+     Basil
+     Marinara
+     Olive Oil
+     Jalapenos
+2. Medium Root Beer               $2.50
+-----------------------------------------
+TOTAL: $14.50
